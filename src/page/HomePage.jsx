@@ -13,6 +13,24 @@ const itemVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
+const features = [
+  {
+    title: "DONATIONS",
+    desc: "Bidyanondo is always with you at any crisis in Bangladesh to help and support you.",
+    icon: "🤝",
+  },
+  {
+    title: "VOLUNTEER",
+    desc: "Bidyanondo will be proud to have you as a volunteer.",
+    icon: "👕",
+  },
+  {
+    title: "SPONSORSHIP",
+    desc: "Support us by your donations to create a better future.",
+    icon: "🎯",
+  },
+];
+
 const HomePage = () => {
   return (
     <div className="min-h-screen">
@@ -150,6 +168,44 @@ const HomePage = () => {
             </motion.div>
           ))}
         </motion.div>
+      </section>
+
+      <section className=" bg-white py-20 md:px-50 text-center">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="mb-16"
+        >
+          <h2 className="text-3xl font-black text-violet-900 mb-2">JOIN US</h2>
+          <div className="w-16 h-1 bg-slate-300 mx-auto rounded-full" />
+        </motion.div>
+
+        {/* Feature Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          {features.map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.2 }}
+              className="flex flex-col items-center"
+            >
+              {/* Icon Box */}
+              <div className="w-20 h-20 bg-violet-700 rounded-lg flex items-center justify-center text-4xl mb-6 shadow-lg shadow-violet-200">
+                {item.icon}
+              </div>
+
+              {/* Text */}
+              <h3 className="font-black text-slate-900 text-lg mb-4">
+                {item.title}
+              </h3>
+              <p className="text-slate-600 text-sm leading-relaxed max-w-[250px] mx-auto">
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </section>
 
       <Footer />
