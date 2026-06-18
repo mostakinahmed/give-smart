@@ -1,36 +1,160 @@
-import Center from "../component/Home/CenterSize";
-import Left from "../component/Home/LeftSide";
-import Right from "../component/Home/RightSide";
-import Navber from "../component/Navber";
+import React from "react";
+import { motion } from "framer-motion";
+import Navbar from "../component/Navber";
+import Footer from "../component/Home/Footer";
 
-function HomePage() {
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const HomePage = () => {
   return (
-    <div className="bg-slate-100 h-screen w-full overflow-hidden flex flex-col ">
-      {/* Navbar fixed at the top */}
-      <div className="h-16 shrink-0 z-50 mb-5">
-        <Navber />
-      </div>
+    <div className="min-h-screen">
+      <Navbar />
 
-      {/* Main Container: Full height minus navbar */}
-      <div className="flex-1 overflow-hidden mx-auto w-full flex gap-3 pt-3 px-3">
-        
-        {/* Left Side: Fixed height, scrolls independently */}
-        <div className="w-[25%] hidden lg:block h-[calc(100vh-80px)] overflow-y-auto scrollbar-hide">
-          <Left />
-        </div>
+      {/* 1. HERO SECTION */}
+      <section className="relative w-full h-[80vh] overflow-hidden flex items-center justify-center">
+        {/* Background Image Container with Animation */}
+        <motion.div
+          className="absolute inset-0 w-[200%] h-full"
+          animate={{
+            x: ["-50%", "0%"], // Moves from left to right
+          }}
+          transition={{
+            repeat: Infinity,
+            repeatType: "mirror",
+            duration: 30, // Adjust speed here (higher = slower)
+            ease: "linear",
+          }}
+          style={{
+            backgroundImage:
+              "url('https://clubs.daffodilvarsity.edu.bd/images/slider/48af73ab0f206b455e289a78696bab2a.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
 
-        {/* Center: Fixed height, scrolls independently */}
-        <div className="w-full lg:w-[50%] h-[calc(100vh-80px)] overflow-y-auto scrollbar-hide">
-          <Center />
-        </div>
+        {/* Dark Overlay for Text Readability */}
+        <div className="absolute inset-0 bg-black/40" />
 
-        {/* Right Side: Fixed height, scrolls independently */}
-        <div className="w-[25%] hidden lg:block  overflow-y-auto scrollbar-hide pb-5">
-          <Right />
+        {/* Hero Content */}
+        <div className="relative z-10 text-center px-6">
+          <h1 className="text-4xl md:text-6xl font-black text-white mb-4">
+            Together We Build Hope
+          </h1>
+          <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto mb-8">
+            Join our mission to provide sustainable support to those in need
+            across Bangladesh.
+          </p>
+          <button className="px-8 py-3 bg-emerald-600 text-white font-bold rounded-full hover:bg-emerald-700 transition">
+            Get Involved
+          </button>
         </div>
-      </div>
+      </section>
+
+      {/* 2. OUR MISSION */}
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-sm font-bold text-emerald-600 uppercase tracking-widest mb-4">
+            Our Mission
+          </h2>
+          <p className="text-2xl md:text-3xl font-medium text-slate-800 leading-relaxed italic">
+            "To bridge the gap between those who have the heart to give and
+            those who have the urgent need to survive, building a transparent
+            ecosystem of compassion."
+          </p>
+        </div>
+      </section>
+
+      {/* 3. NATIONAL IMPACT MAP & DATA */}
+      <section className="py-20 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          className="space-y-6"
+        >
+          <h2 className="text-3xl font-black text-slate-900">
+            Coverage Across the Nation
+          </h2>
+          <p className="text-slate-600">
+            Our operations span across all 8 divisions of Bangladesh. We utilize
+            real-time data to deploy aid where it is needed most, from urban
+            slums to remote rural areas.
+          </p>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="p-4 bg-emerald-600 text-white rounded-2xl">
+              <h4 className="text-2xl font-black">64</h4>
+              <p className="text-xs opacity-80">Districts Covered</p>
+            </div>
+            <div className="p-4 bg-slate-900 text-white rounded-2xl">
+              <h4 className="text-2xl font-black">450+</h4>
+              <p className="text-xs opacity-80">Partners Joined</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Simplified Map Representation */}
+        <motion.div
+          initial={{ scale: 0.9 }}
+          whileInView={{ scale: 1 }}
+          className=" bg-emerald-100 rounded-[3rem] flex items-center justify-center border-4 border-white shadow-2xl relative overflow-hidden"
+        >
+          {/* You can overlay a SVG map of Bangladesh here */}
+          <img
+            src="https://bdopenapi.vercel.app/images/bangladesh.svg"
+            alt=""
+          />
+        </motion.div>
+      </section>
+
+      {/* 4. KEY INITIATIVES */}
+      <section className="py-20 px-6 max-w-7xl mx-auto">
+        <h2 className="text-3xl font-black text-slate-900 mb-12 text-center">
+          Our Strategic Initiatives
+        </h2>
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          className="grid md:grid-cols-3 gap-8"
+        >
+          {[
+            {
+              title: "Smart Agro-Farm",
+              desc: "IoT-powered sustainable farming for rural farmers.",
+            },
+            {
+              title: "Digital Literacy",
+              desc: "Equipping youth with MERN stack skills.",
+            },
+            {
+              title: "Crisis Response",
+              desc: "Rapid disaster relief for fire and flood victims.",
+            },
+          ].map((item, i) => (
+            <motion.div
+              variants={itemVariants}
+              key={i}
+              className="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition"
+            >
+              <div className="w-12 h-12 bg-emerald-100 rounded-xl mb-6" />
+              <h4 className="font-bold text-xl mb-2">{item.title}</h4>
+              <p className="text-slate-500 text-sm">{item.desc}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
+
+      <Footer />
     </div>
   );
-}
+};
 
 export default HomePage;
