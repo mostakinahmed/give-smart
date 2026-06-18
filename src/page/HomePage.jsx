@@ -52,7 +52,7 @@ const HomePage = () => {
           }}
           style={{
             backgroundImage:
-              "url('https://clubs.daffodilvarsity.edu.bd/images/slider/48af73ab0f206b455e289a78696bab2a.png')",
+              "url('https://7vgva7cju0vcfvwf.public.blob.vercel-storage.com/IMG_5727%20%281%29.jpg')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
