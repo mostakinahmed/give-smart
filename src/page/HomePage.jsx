@@ -37,17 +37,18 @@ const HomePage = () => {
       <Navbar />
 
       {/* 1. HERO SECTION */}
-      <section className="relative w-full h-[80vh] overflow-hidden flex items-center justify-center">
+      <section className="relative w-full md:h-[80vh] h-[45vh] overflow-hidden flex items-center justify-center">
         {/* Background Image Container with Animation */}
         <motion.div
           className="absolute inset-0 w-[200%] h-full"
           animate={{
-            x: ["-50%", "0%"], // Moves from left to right
+            x: ["-50%", "0%"],
+            scale: [1, 1.05, 1],
           }}
           transition={{
             repeat: Infinity,
             repeatType: "mirror",
-            duration: 30, // Adjust speed here (higher = slower)
+            duration: 40,
             ease: "linear",
           }}
           style={{
@@ -55,6 +56,7 @@ const HomePage = () => {
               "url('https://7vgva7cju0vcfvwf.public.blob.vercel-storage.com/IMG_5727%20%281%29.jpg')",
             backgroundSize: "cover",
             backgroundPosition: "center",
+            filter: "blur(2px)",
           }}
         />
 
@@ -62,15 +64,15 @@ const HomePage = () => {
         <div className="absolute inset-0 bg-black/40" />
 
         {/* Hero Content */}
-        <div className="relative z-10 text-center px-6">
-          <h1 className="text-4xl md:text-6xl font-black text-white mb-4">
+        <div className="relative z-10 text-center px-6 mt-30 md:mt-30">
+          <h1 className="text-2xl md:text-6xl font-black text-white mb-4">
             Together We Build Hope
           </h1>
-          <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto mb-8">
+          <p className="text-white/90 hidden md:block text-lg md:text-xl max-w-2xl mx-auto mb-8">
             Join our mission to provide sustainable support to those in need
             across Bangladesh.
           </p>
-          <button className="px-8 py-3 bg-emerald-600 text-white font-bold rounded-full hover:bg-emerald-700 transition">
+          <button className="md:px-8 px-4 md:py-3 py-2 bg-emerald-600 text-white font-bold rounded-full hover:bg-emerald-700 transition">
             Get Involved
           </button>
         </div>
@@ -98,7 +100,7 @@ const HomePage = () => {
           whileInView="visible"
           className="space-y-6"
         >
-          <h2 className="text-3xl font-black text-slate-900">
+          <h2 className="md:text-3xl text-2xl font-black text-slate-900">
             Coverage Across the Nation
           </h2>
           <p className="text-slate-600">
@@ -133,8 +135,8 @@ const HomePage = () => {
       </section>
 
       {/* 4. KEY INITIATIVES */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <h2 className="text-3xl font-black text-slate-900 mb-12 text-center">
+      <section className="md:py-20 px-6 max-w-7xl mx-auto mb-7 md:mb-0">
+        <h2 className="md:text-3xl text-2xl font-black text-slate-900 md:mb-12 mb-6 text-center">
           Our Strategic Initiatives
         </h2>
         <motion.div
